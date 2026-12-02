@@ -1,0 +1,1573 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>معرض أعمال تحليل البيانات | Data Analyst Portfolio</title>
+    <style>
+        /* Base Styling & Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --primary-light: #eff6ff;
+            --accent: #0284c7;
+            --dark-bg: #0f172a;
+            --card-bg: #ffffff;
+            --text-main: #334155;
+            --text-dark: #0f172a;
+            --text-muted: #64748b;
+            --border-color: #e2e8f0;
+        }
+
+        html, body {
+            overflow-x: hidden;
+            width: 100%;
+        }
+
+        body {
+            background-color: #f8fafc;
+            color: var(--text-main);
+            line-height: 1.6;
+            scroll-behavior: smooth;
+            min-height: 100vh;
+        }
+
+        /* Navigation Header */
+        header {
+            background-color: rgba(15, 23, 42, 0.98);
+            backdrop-filter: blur(8px);
+            color: #ffffff;
+            padding: 0.95rem 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.12);
+        }
+
+        header .logo {
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: transform 0.15s ease;
+        }
+
+        header .logo:active {
+            transform: scale(0.96);
+        }
+
+        header .logo span {
+            color: #38bdf8;
+        }
+
+        header nav ul {
+            display: flex;
+            list-style: none;
+            gap: 10px;
+        }
+
+        header nav ul li a {
+            display: inline-block;
+            color: #e2e8f0;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            padding: 6px 13px;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: all 0.2s ease;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        header nav ul li a:hover {
+            color: #ffffff;
+            background: rgba(56, 189, 248, 0.18);
+            border-color: rgba(56, 189, 248, 0.4);
+            transform: translateY(-1px);
+        }
+
+        header nav ul li a:active {
+            transform: scale(0.94);
+            background: rgba(56, 189, 248, 0.28);
+        }
+
+        /* View Switching Logic */
+        .view-section {
+            display: none;
+            width: 100%;
+        }
+
+        .view-section.active {
+            display: block;
+        }
+
+        /* Hero Section - Matched to Contact Section Neon Gradient & Raised Slightly */
+        .hero {
+            position: relative;
+            overflow: hidden;
+            background:
+                radial-gradient(circle at 18% 22%, rgba(56, 189, 248, 0.24), transparent 52%),
+                radial-gradient(circle at 82% 78%, rgba(168, 85, 247, 0.22), transparent 55%),
+                linear-gradient(135deg, rgba(15, 23, 42, 0.92) 0%, rgba(23, 37, 84, 0.88) 55%, rgba(49, 46, 129, 0.86) 100%);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            color: white;
+            padding: 24px 8% 36px 8%;
+            text-align: center;
+            border-bottom: 1px solid rgba(56, 189, 248, 0.32);
+            box-shadow:
+                0 12px 35px rgba(15, 23, 42, 0.22),
+                0 0 28px rgba(56, 189, 248, 0.14);
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0; right: 0; bottom: 0; left: 0;
+            background: radial-gradient(circle at 50% 15%, rgba(56, 189, 248, 0.16), transparent 65%);
+            pointer-events: none;
+        }
+
+        .hero-container {
+            position: relative;
+            z-index: 2;
+            max-width: 780px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        /* Part 1: Top Identity Block */
+        .hero-top {
+            padding-bottom: 2px;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(56, 189, 248, 0.14);
+            border: 1px solid rgba(56, 189, 248, 0.38);
+            color: #7dd3fc;
+            padding: 4px 14px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .hero-top h1 {
+            font-size: 2.25rem;
+            font-weight: 800;
+            margin-bottom: 4px;
+            letter-spacing: -0.5px;
+            line-height: 1.25;
+            text-shadow: 0 0 18px rgba(56, 189, 248, 0.22);
+        }
+
+        .hero-top h2 {
+            font-size: 1.22rem;
+            color: #bae6fd;
+            font-weight: 500;
+        }
+
+        /* Divider Accent */
+        .hero-divider {
+            width: 70px;
+            height: 3px;
+            margin: 0 auto;
+            border-radius: 3px;
+            background: linear-gradient(90deg, transparent, #38bdf8, #c084fc, transparent);
+            opacity: 0.85;
+        }
+
+        /* Part 2: Bottom Summary & Action Card */
+        .hero-bottom {
+            background: rgba(15, 23, 42, 0.58);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(56, 189, 248, 0.26);
+            border-radius: 16px;
+            padding: 18px 24px;
+            box-shadow: 0 10px 26px rgba(15, 23, 42, 0.22);
+        }
+
+        .hero-bottom p {
+            max-width: 640px;
+            margin: 0 auto 14px auto;
+            font-size: 0.96rem;
+            color: #e2e8f0;
+            line-height: 1.72;
+        }
+
+        .hero-cta {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        /* Section Layout */
+        section {
+            padding: 55px 8%;
+        }
+
+        .skills {
+            padding-top: 44px;
+            padding-bottom: 44px;
+        }
+
+        .projects {
+            padding-top: 32px;
+            padding-bottom: 50px;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .section-title h2 {
+            font-size: 1.9rem;
+            color: var(--text-dark);
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .section-title p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* Skills Section - Tactile Button-Like Cards */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+            gap: 16px;
+        }
+
+        .skill-card {
+            background: var(--card-bg);
+            padding: 20px 14px;
+            border-radius: 14px;
+            border: 1px solid var(--border-color);
+            border-bottom: 3px solid #cbd5e1;
+            text-align: center;
+            transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
+            box-shadow: 0 4px 10px rgba(15, 23, 42, 0.05);
+            cursor: pointer;
+            user-select: none;
+            position: relative;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--primary);
+            border-bottom-color: var(--primary);
+            box-shadow: 0 12px 24px rgba(37, 99, 235, 0.14);
+        }
+
+        .skill-card:active {
+            transform: translateY(1px) scale(0.96);
+            border-bottom-width: 1px;
+            box-shadow: 0 2px 5px rgba(37, 99, 235, 0.12);
+            background-color: #f8fafc;
+        }
+
+        .skill-icon {
+            width: 46px;
+            height: 46px;
+            margin: 0 auto 12px auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+            border: 1px solid #bfdbfe;
+            border-radius: 12px;
+            color: var(--primary);
+            box-shadow: 0 4px 10px rgba(37, 99, 235, 0.12);
+            transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
+        }
+
+        .skill-card:hover .skill-icon {
+            background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+            color: #ffffff;
+            border-color: #1d4ed8;
+            transform: scale(1.06);
+        }
+
+        .skill-card:active .skill-icon {
+            transform: scale(0.95);
+        }
+
+        .skill-icon svg {
+            width: 24px;
+            height: 24px;
+            max-width: 32px;
+            stroke-width: 2.2;
+        }
+
+        .skill-card h3 {
+            font-size: 1.02rem;
+            color: var(--text-dark);
+            margin-bottom: 5px;
+            font-weight: 700;
+        }
+
+        .skill-card p {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        /* Projects Grid - Compact with App-Themed Gradient Banners */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+            gap: 18px;
+        }
+
+        .project-card {
+            background: var(--card-bg);
+            border-radius: 14px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .project-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 28px rgba(0,0,0,0.08);
+        }
+
+        /* App-Themed Gradient Banner */
+        .project-banner {
+            width: 100%;
+            height: 145px;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: #ffffff;
+            padding: 16px;
+            text-align: center;
+            cursor: pointer;
+        }
+
+        .project-banner.theme-kobo {
+            background: linear-gradient(135deg, #0c4a6e 0%, #0284c7 55%, #38bdf8 100%);
+        }
+
+        .project-banner.theme-excel {
+            background: linear-gradient(135deg, #064e3b 0%, #15803d 55%, #22c55e 100%);
+        }
+
+        .project-banner.theme-powerbi {
+            background: linear-gradient(135deg, #78350f 0%, #d97706 55%, #f59e0b 100%);
+        }
+
+        .project-banner.theme-sql {
+            background: linear-gradient(135deg, #1e1b4b 0%, #4338ca 55%, #6366f1 100%);
+        }
+
+        .banner-bg-watermark {
+            position: absolute;
+            left: -14px;
+            bottom: -18px;
+            width: 130px;
+            height: 130px;
+            opacity: 0.14;
+            color: #ffffff;
+            pointer-events: none;
+            transform: rotate(-10deg);
+            transition: transform 0.35s ease, opacity 0.35s ease;
+        }
+
+        .project-card:hover .banner-bg-watermark {
+            transform: rotate(-4deg) scale(1.07);
+            opacity: 0.22;
+        }
+
+        .banner-foreground {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .banner-icon-box {
+            width: 46px;
+            height: 46px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.18);
+            backdrop-filter: blur(6px);
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+            transition: transform 0.2s ease;
+        }
+
+        .project-card:hover .banner-icon-box {
+            transform: scale(1.08);
+        }
+
+        .banner-icon-box svg {
+            width: 24px;
+            height: 24px;
+            color: #ffffff;
+        }
+
+        .banner-app-name {
+            font-size: 0.88rem;
+            font-weight: 700;
+            letter-spacing: 0.3px;
+            text-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+        }
+
+        .project-body {
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .project-tags {
+            display: flex;
+            gap: 5px;
+            margin-bottom: 8px;
+            flex-wrap: wrap;
+        }
+
+        .tag {
+            background: var(--primary-light);
+            color: var(--primary);
+            font-size: 0.7rem;
+            font-weight: 600;
+            padding: 2px 8px;
+            border-radius: 6px;
+        }
+
+        .project-body h3 {
+            font-size: 1.02rem;
+            color: var(--text-dark);
+            margin-bottom: 6px;
+            font-weight: 700;
+            line-height: 1.45;
+        }
+
+        .project-body p {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            margin-bottom: 14px;
+            line-height: 1.55;
+            flex-grow: 1;
+        }
+
+        /* Interactive Tactile Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 9px 18px;
+            border-radius: 10px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: transform 0.16s ease, box-shadow 0.16s ease, background-color 0.2s ease, border-color 0.2s ease;
+            cursor: pointer;
+            border: none;
+            user-select: none;
+        }
+
+        .btn:active {
+            transform: translateY(1px) scale(0.96);
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: #ffffff;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.28);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(37, 99, 235, 0.36);
+        }
+
+        /* Deeper Rich Neon Gradient Button for "More About Me" */
+        .btn-neon-deep {
+            background:
+                radial-gradient(circle at 20% 20%, rgba(56, 189, 248, 0.34), transparent 60%),
+                linear-gradient(135deg, #062849 0%, #0f172a 50%, #1e1b4b 100%);
+            color: #e0f2fe;
+            border: 1px solid rgba(56, 189, 248, 0.65);
+            box-shadow:
+                0 6px 18px rgba(6, 40, 73, 0.45),
+                0 0 16px rgba(56, 189, 248, 0.28);
+        }
+
+        .btn-neon-deep:hover {
+            background:
+                radial-gradient(circle at 20% 20%, rgba(56, 189, 248, 0.48), transparent 60%),
+                linear-gradient(135deg, #083358 0%, #172554 55%, #312e81 100%);
+            color: #ffffff;
+            border-color: #7dd3fc;
+            transform: translateY(-2px);
+            box-shadow:
+                0 8px 22px rgba(6, 40, 73, 0.55),
+                0 0 22px rgba(56, 189, 248, 0.45);
+        }
+
+        .btn-outline {
+            background: rgba(15, 23, 42, 0.62);
+            backdrop-filter: blur(8px);
+            color: #ffffff;
+            border: 1px solid rgba(56, 189, 248, 0.32);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
+        }
+
+        .btn-outline:hover {
+            background: rgba(37, 99, 235, 0.72);
+            border-color: rgba(125, 211, 252, 0.7);
+            box-shadow: 0 0 15px rgba(56, 189, 248, 0.32);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background-color: #f1f5f9;
+            color: var(--text-dark);
+            border: 1px solid var(--border-color);
+            border-bottom: 2px solid #cbd5e1;
+            width: 100%;
+        }
+
+        .btn-secondary:hover {
+            background-color: #e2e8f0;
+        }
+
+        /* Contact Section - Soft Translucent Neon Gradient */
+        .contact {
+            position: relative;
+            overflow: hidden;
+            background:
+                radial-gradient(circle at 18% 22%, rgba(56, 189, 248, 0.24), transparent 52%),
+                radial-gradient(circle at 82% 78%, rgba(168, 85, 247, 0.22), transparent 55%),
+                linear-gradient(135deg, rgba(15, 23, 42, 0.92) 0%, rgba(23, 37, 84, 0.88) 55%, rgba(49, 46, 129, 0.86) 100%);
+            backdrop-filter: blur(12px);
+            color: #ffffff;
+            text-align: center;
+            border-radius: 22px;
+            border: 1px solid rgba(56, 189, 248, 0.32);
+            margin: 0 8% 55px 8%;
+            padding: 48px 28px;
+            box-shadow:
+                0 12px 35px rgba(15, 23, 42, 0.25),
+                0 0 28px rgba(56, 189, 248, 0.14);
+        }
+
+        .contact h2 {
+            color: #ffffff;
+            font-size: 1.85rem;
+            margin-bottom: 10px;
+            text-shadow: 0 0 18px rgba(56, 189, 248, 0.28);
+        }
+
+        .contact p {
+            color: #cbd5e1;
+            max-width: 500px;
+            margin: 0 auto 26px auto;
+            font-size: 0.95rem;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .social-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(15, 23, 42, 0.65);
+            backdrop-filter: blur(8px);
+            color: #ffffff;
+            padding: 10px 20px;
+            border-radius: 11px;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.92rem;
+            border: 1px solid rgba(56, 189, 248, 0.28);
+            border-bottom: 3px solid rgba(56, 189, 248, 0.45);
+            transition: transform 0.18s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+            user-select: none;
+        }
+
+        .social-btn:hover {
+            background: rgba(37, 99, 235, 0.75);
+            border-color: rgba(125, 211, 252, 0.7);
+            box-shadow: 0 0 16px rgba(56, 189, 248, 0.35);
+            transform: translateY(-2px);
+        }
+
+        .social-btn:active {
+            transform: translateY(1px) scale(0.96);
+            border-bottom-width: 1px;
+        }
+
+        /* FULL PAGE DETAILS VIEW STYLING */
+        .page-header {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #1e3a8a 100%);
+            color: white;
+            padding: 50px 8% 40px 8%;
+            position: relative;
+        }
+
+        .breadcrumb {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.85rem;
+            color: #38bdf8;
+            margin-bottom: 16px;
+            flex-wrap: wrap;
+        }
+
+        .breadcrumb span.link {
+            color: #94a3b8;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .breadcrumb span.link:hover {
+            color: #ffffff;
+        }
+
+        .page-header h1 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+            letter-spacing: -0.5px;
+        }
+
+        .page-header p {
+            font-size: 1.02rem;
+            color: #93c5fd;
+            max-width: 800px;
+        }
+
+        .main-content {
+            padding: 40px 8%;
+        }
+
+        .grid-layout {
+            display: grid;
+            grid-template-columns: 2.2fr 1fr;
+            gap: 32px;
+        }
+
+        .content-card {
+            background: #ffffff;
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 28px;
+            margin-bottom: 28px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+        }
+
+        .content-card h2 {
+            font-size: 1.3rem;
+            color: var(--text-dark);
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border-bottom: 2px solid var(--primary-light);
+            padding-bottom: 10px;
+        }
+
+        .content-card p {
+            font-size: 0.96rem;
+            color: var(--text-main);
+            line-height: 1.75;
+        }
+
+        .steps-list, .results-list {
+            list-style: none;
+            padding-right: 0;
+        }
+
+        .steps-list li, .results-list li {
+            position: relative;
+            padding-right: 26px;
+            margin-bottom: 13px;
+            font-size: 0.95rem;
+            color: var(--text-main);
+            line-height: 1.65;
+        }
+
+        .steps-list li::before {
+            content: '⚙️';
+            position: absolute;
+            right: 0;
+            font-size: 0.88rem;
+        }
+
+        .results-list li::before {
+            content: '✅';
+            position: absolute;
+            right: 0;
+            font-size: 0.88rem;
+        }
+
+        /* Image Gallery Slots */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 16px;
+            margin-top: 16px;
+        }
+
+        .image-slot {
+            background: #0f172a;
+            border: 2px dashed #334155;
+            border-radius: 12px;
+            height: 210px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 16px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .image-slot:hover {
+            border-color: var(--primary);
+            background: #1e293b;
+        }
+
+        .image-slot img {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: none;
+        }
+
+        .slot-placeholder {
+            color: #94a3b8;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .slot-placeholder svg {
+            width: 40px;
+            height: 40px;
+            stroke: #38bdf8;
+        }
+
+        .slot-placeholder span {
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: #cbd5e1;
+        }
+
+        .slot-placeholder p {
+            font-size: 0.76rem;
+            color: #64748b;
+        }
+
+        /* Sidebar Styling */
+        .sidebar-card {
+            background: #ffffff;
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 22px;
+            margin-bottom: 22px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+        }
+
+        .sidebar-card h3 {
+            font-size: 1.05rem;
+            color: var(--text-dark);
+            margin-bottom: 15px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 10px;
+        }
+
+        .tools-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .tool-badge {
+            background: #f1f5f9;
+            color: #1e293b;
+            font-weight: 600;
+            font-size: 0.82rem;
+            padding: 5px 11px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+        }
+
+        /* Footer - Soft Translucent Neon Gradient */
+        footer {
+            position: relative;
+            background:
+                radial-gradient(circle at 25% 50%, rgba(56, 189, 248, 0.16), transparent 60%),
+                radial-gradient(circle at 75% 50%, rgba(168, 85, 247, 0.15), transparent 60%),
+                linear-gradient(135deg, rgba(9, 13, 22, 0.94) 0%, rgba(15, 23, 42, 0.9) 50%, rgba(30, 27, 75, 0.9) 100%);
+            backdrop-filter: blur(10px);
+            color: #cbd5e1;
+            text-align: center;
+            padding: 22px 15px;
+            font-size: 0.85rem;
+            border-top: 1px solid rgba(56, 189, 248, 0.28);
+            box-shadow: 0 -6px 24px rgba(56, 189, 248, 0.1);
+        }
+
+        @media (max-width: 992px) {
+            .grid-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            header {
+                padding: 0.8rem 4%;
+                flex-direction: column;
+                gap: 10px;
+            }
+            header .logo {
+                font-size: 1.2rem;
+            }
+            header nav ul {
+                gap: 8px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            header nav ul li a {
+                font-size: 0.82rem;
+                padding: 5px 11px;
+            }
+            .hero {
+                padding: 16px 4% 24px 4%;
+            }
+            .hero-container {
+                gap: 10px;
+            }
+            .hero-badge {
+                font-size: 0.74rem;
+                padding: 3px 11px;
+                margin-bottom: 6px;
+            }
+            .hero-top h1 {
+                font-size: 1.5rem;
+            }
+            .hero-top h2 {
+                font-size: 1rem;
+            }
+            .hero-bottom {
+                padding: 14px 14px;
+                border-radius: 14px;
+            }
+            .hero-bottom p {
+                font-size: 0.86rem;
+                margin-bottom: 12px;
+                line-height: 1.62;
+            }
+            .hero-cta .btn {
+                padding: 8px 14px;
+                font-size: 0.82rem;
+            }
+            section {
+                padding: 40px 4%;
+            }
+            .skills {
+                padding-top: 28px;
+                padding-bottom: 28px;
+            }
+            .projects {
+                padding-top: 18px;
+                padding-bottom: 36px;
+            }
+            .section-title {
+                margin-bottom: 22px;
+            }
+            .section-title h2 {
+                font-size: 1.45rem;
+            }
+            .section-title p {
+                font-size: 0.84rem;
+            }
+            /* Two compact side-by-side skill cards on mobile with prominent icons */
+            .skills-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 12px;
+            }
+            .skill-card {
+                padding: 16px 10px;
+            }
+            .skill-icon {
+                width: 40px;
+                height: 40px;
+                margin-bottom: 10px;
+            }
+            .skill-icon svg {
+                width: 22px;
+                height: 22px;
+            }
+            .skill-card h3 {
+                font-size: 0.92rem;
+            }
+            .skill-card p {
+                font-size: 0.76rem;
+            }
+            /* Projects adjustments on mobile - compact with gradient banners */
+            .projects-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 12px;
+            }
+            .project-banner {
+                height: 112px;
+                padding: 10px;
+            }
+            .banner-bg-watermark {
+                width: 95px;
+                height: 95px;
+                left: -10px;
+                bottom: -12px;
+            }
+            .banner-icon-box {
+                width: 38px;
+                height: 38px;
+                border-radius: 10px;
+            }
+            .banner-icon-box svg {
+                width: 20px;
+                height: 20px;
+            }
+            .banner-app-name {
+                font-size: 0.78rem;
+            }
+            .project-body {
+                padding: 12px;
+            }
+            .project-body h3 {
+                font-size: 0.92rem;
+            }
+            .project-body p {
+                font-size: 0.76rem;
+                margin-bottom: 10px;
+                line-height: 1.45;
+            }
+            .project-body .btn {
+                padding: 8px 10px;
+                font-size: 0.78rem;
+            }
+            /* Details page adjustments on mobile */
+            .page-header {
+                padding: 35px 4% 30px 4%;
+            }
+            .page-header h1 {
+                font-size: 1.45rem;
+            }
+            .page-header p {
+                font-size: 0.9rem;
+            }
+            .main-content {
+                padding: 30px 4%;
+            }
+            .content-card {
+                padding: 18px;
+                margin-bottom: 18px;
+            }
+            .content-card h2 {
+                font-size: 1.12rem;
+            }
+            .content-card p, .steps-list li, .results-list li {
+                font-size: 0.88rem;
+            }
+            .image-slot {
+                height: 175px;
+            }
+            .contact {
+                margin: 0 4% 40px 4%;
+                padding: 35px 18px;
+            }
+            .contact h2 {
+                font-size: 1.45rem;
+            }
+            .contact p {
+                font-size: 0.88rem;
+            }
+            .social-btn {
+                padding: 9px 16px;
+                font-size: 0.85rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Shared Navigation Header -->
+    <header>
+        <div class="logo" onclick="showMainView()">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+            محلل <span>البيانات</span>
+        </div>
+        <nav>
+            <ul>
+                <li><a onclick="showMainView('about')">عنّي</a></li>
+                <li><a onclick="showMainView('skills')">المهارات</a></li>
+                <li><a onclick="showMainView('projects')">المشاريع</a></li>
+                <li><a onclick="showMainView('contact')">تواصل معي</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- VIEW 1: MAIN PORTFOLIO HOMEPAGE -->
+    <div id="mainView" class="view-section active">
+        
+        <!-- Two-Tier Hero Section -->
+        <section class="hero" id="about">
+            <div class="hero-container">
+                <!-- Top Part: Title & Role -->
+                <div class="hero-top">
+                    <div class="hero-badge">معرض الأعمال الشخصي</div>
+                    <h1>مرحباً، أنا Mohammed Ibrahem Adm</h1>
+                    <h2>محلل بيانات (Data Analyst)</h2>
+                </div>
+
+                <div class="hero-divider"></div>
+
+                <!-- Bottom Part: Bio Card & Action Buttons -->
+                <div class="hero-bottom">
+                    <p>أتخصص في تحويل البيانات الضخمة والمعقدة إلى تقارير ولوحات تحكم تفاعلية (Dashboards) تساعد الشركات والمؤسسات على اتخاذ قرارات استراتيجية مبنية على الحقائق والإحصائيات.</p>
+                    <div class="hero-cta">
+                        <a href="about.html" class="btn btn-neon-deep">المزيد عني</a>
+                        <a onclick="showMainView('contact')" class="btn btn-outline">تواصل معي</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section class="skills" id="skills">
+            <div class="section-title">
+                <h2>الأدوات والمهارات</h2>
+                <p>التقنيات التي استخدمها في تنظيف، تحليل، وعرض البيانات</p>
+            </div>
+            <div class="skills-grid">
+                <div class="skill-card" onclick="showMainView('projects')">
+                    <div class="skill-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+                    </div>
+                    <h3>KoboToolbox & ODK</h3>
+                    <p>تصميم الاستمارات الرقمية وتجميع البيانات الميدانية</p>
+                </div>
+                <div class="skill-card" onclick="showMainView('projects')">
+                    <div class="skill-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+                    </div>
+                    <h3>SQL Databases</h3>
+                    <p>كتابة استعلامات متقدمة لاستخراج التقارير</p>
+                </div>
+                <div class="skill-card" onclick="showMainView('projects')">
+                    <div class="skill-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+                    </div>
+                    <h3>Power BI</h3>
+                    <p>بناء لوحات تحكم تفاعلية وبصرية ذكية</p>
+                </div>
+                <div class="skill-card" onclick="showMainView('projects')">
+                    <div class="skill-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+                    </div>
+                    <h3>Advanced Excel</h3>
+                    <p>Pivot Tables, Formulas, VBA & Dashboards</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section class="projects" id="projects">
+            <div class="section-title">
+                <h2>أحدث المشاريع</h2>
+                <p>نماذج عمل حقيقية في تحليل البيانات ودراسة السوق</p>
+            </div>
+            <div class="projects-grid">
+
+                <!-- Project 1: KoboToolbox -->
+                <div class="project-card">
+                    <div class="project-banner theme-kobo" onclick="showProjectDetails(1)">
+                        <svg class="banner-bg-watermark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                            <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/>
+                            <rect x="9" y="3" width="6" height="4" rx="1"/>
+                            <path d="m9 14 2 2 4-4"/>
+                        </svg>
+                        <div class="banner-foreground">
+                            <div class="banner-icon-box">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/>
+                                    <rect x="9" y="3" width="6" height="4" rx="1"/>
+                                    <path d="m9 14 2 2 4-4"/>
+                                </svg>
+                            </div>
+                            <span class="banner-app-name">KoboToolbox & XLSForm</span>
+                        </div>
+                    </div>
+                    <div class="project-body">
+                        <div class="project-tags">
+                            <span class="tag">KoboToolbox</span>
+                            <span class="tag">XLSForm</span>
+                            <span class="tag">جمع البيانات</span>
+                        </div>
+                        <h3>تصميم ونشر استمارات جمع البيانات الميدانية</h3>
+                        <p>تصميم بناء واستمارات استبيان معقدة عبر KoboToolbox وXLSForm، وتطبيق شروط التحقق والمنطق المتقدم لجمع البيانات الميدانية بدقة وكفاءة.</p>
+                        <button class="btn btn-primary" onclick="showProjectDetails(1)">عرض تفاصيل المشروع</button>
+                    </div>
+                </div>
+
+                <!-- Project 2: Excel & Pivot Tables -->
+                <div class="project-card">
+                    <div class="project-banner theme-excel" onclick="showProjectDetails(2)">
+                        <svg class="banner-bg-watermark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                            <rect x="3" y="3" width="18" height="18" rx="2"/>
+                            <path d="M3 9h18M3 15h18M9 3v18M15 3v18"/>
+                        </svg>
+                        <div class="banner-foreground">
+                            <div class="banner-icon-box">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <rect x="3" y="3" width="18" height="18" rx="2"/>
+                                    <path d="M3 9h18M9 21V9"/>
+                                </svg>
+                            </div>
+                            <span class="banner-app-name">Microsoft Excel</span>
+                        </div>
+                    </div>
+                    <div class="project-body">
+                        <div class="project-tags">
+                            <span class="tag">Advanced Excel</span>
+                            <span class="tag">Pivot Tables</span>
+                            <span class="tag">تطهير البيانات</span>
+                        </div>
+                        <h3>تنظيف ومراجعة البيانات باستخدام Excel & Pivot Tables</h3>
+                        <p>معالجة وتطهير السجلات الخام، إزالة التكرارات والأخطاء، واستخدام الجداول المحورية (Pivot Tables) والدوال المتقدمة لخلق ملخصات إحصائية دقيقة.</p>
+                        <button class="btn btn-primary" onclick="showProjectDetails(2)">عرض تفاصيل المشروع</button>
+                    </div>
+                </div>
+
+                <!-- Project 3: Power Query & Power BI -->
+                <div class="project-card">
+                    <div class="project-banner theme-powerbi" onclick="showProjectDetails(3)">
+                        <svg class="banner-bg-watermark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                            <rect x="16" y="4" width="4" height="16" rx="1"/>
+                            <rect x="10" y="9" width="4" height="11" rx="1"/>
+                            <rect x="4" y="14" width="4" height="6" rx="1"/>
+                        </svg>
+                        <div class="banner-foreground">
+                            <div class="banner-icon-box">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                                    <line x1="18" y1="20" x2="18" y2="10"/>
+                                    <line x1="12" y1="20" x2="12" y2="4"/>
+                                    <line x1="6" y1="20" x2="6" y2="14"/>
+                                </svg>
+                            </div>
+                            <span class="banner-app-name">Power BI & DAX</span>
+                        </div>
+                    </div>
+                    <div class="project-body">
+                        <div class="project-tags">
+                            <span class="tag">Power BI</span>
+                            <span class="tag">Power Query</span>
+                            <span class="tag">Dashboards</span>
+                        </div>
+                        <h3>تحويل البيانات وبناء لوحات تحكم تفاعلية (Power BI)</h3>
+                        <p>ربط وصياغة البيانات المتعددة باستخدام Power Query وDAX، وتصميم لوحة تحكم تفاعلية وشاملة في Power BI لعرض المؤشرات الرئيسية (KPIs).</p>
+                        <button class="btn btn-primary" onclick="showProjectDetails(3)">عرض تفاصيل المشروع</button>
+                    </div>
+                </div>
+
+                <!-- Project 4: Database & SQL -->
+                <div class="project-card">
+                    <div class="project-banner theme-sql" onclick="showProjectDetails(4)">
+                        <svg class="banner-bg-watermark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                            <ellipse cx="12" cy="5" rx="9" ry="3"/>
+                            <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/>
+                            <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/>
+                        </svg>
+                        <div class="banner-foreground">
+                            <div class="banner-icon-box">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <ellipse cx="12" cy="5" rx="9" ry="3"/>
+                                    <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/>
+                                    <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/>
+                                </svg>
+                            </div>
+                            <span class="banner-app-name">SQL Databases</span>
+                        </div>
+                    </div>
+                    <div class="project-body">
+                        <div class="project-tags">
+                            <span class="tag">SQL</span>
+                            <span class="tag">Databases</span>
+                            <span class="tag">استخراج البيانات</span>
+                        </div>
+                        <h3>التعامل مع قواعد البيانات واستخراج التقارير (SQL)</h3>
+                        <p>بناء واستعلام قواعد البيانات الضخمة باستخدام SQL، ربط الجداول (JOINs)، وجلب البيانات الهيكلية بمرونة لتغذية أنظمة التقارير وتحليلها.</p>
+                        <button class="btn btn-primary" onclick="showProjectDetails(4)">عرض تفاصيل المشروع</button>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section class="contact" id="contact">
+            <h2>هل لديك مشروع أو فرصة عمل؟</h2>
+            <p>أنا متاح دائماً للعمل الحر، الاستشارات، أو انضمام لفريق عمل. تواصل معي مباشرة عبر الرابط المناسب لك.</p>
+            <div class="social-links">
+                <a href="https://www.linkedin.com/in/mohammed-ibrahem-adm-785961421?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" class="social-btn">
+                    <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+                    LinkedIn
+                </a>
+                <a href="https://api.whatsapp.com/send/?phone=249914390029&text&type=phone_number&app_absent=0&wame_ctl=1" target="_blank" class="social-btn">
+                    <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M16.75 13.96c.27.13.44.2.5.32.06.12.06.7-.18 1.38-.24.68-1.39 1.3-1.94 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.37-.15-.19-1.18-1.57-1.18-3 0-1.43.75-2.13 1.01-2.42.27-.29.59-.36.79-.36.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.58.82 2 .89 2.15.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.45.52-.15.15-.3.31-.13.61.17.3.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.36 1.46.3.15.47.12.65-.07.17-.2.75-.87.95-1.17.2-.3.4-.25.67-.15.27.1 1.72.81 2.02.96.3.15.5.22.57.34zM12 2a10 10 0 0 0-8.66 15L2 22l5.14-1.35A10 10 0 1 0 12 2zm0 18.18a8.16 8.16 0 0 1-4.16-1.14l-.3-.18-3.05.8.81-2.97-.2-.31A8.18 8.18 0 1 1 12 20.18z"/></svg>
+                    WhatsApp
+                </a>
+                <a href="mailto:mohammed.computerplus@gmail.com" class="social-btn">
+                    <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                    البريد الإلكتروني
+                </a>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- VIEW 2: DYNAMIC FULL SCREEN PROJECT DETAILS -->
+    <div id="detailsView" class="view-section">
+        
+        <div class="page-header">
+            <div class="breadcrumb">
+                <span class="link" onclick="showMainView('projects')">الرئيسية</span>
+                <span>/</span>
+                <span class="link" onclick="showMainView('projects')">المشاريع</span>
+                <span>/</span>
+                <span style="color:#ffffff;" id="projBreadcrumb">تفاصيل المشروع</span>
+            </div>
+            <h1 id="projTitle">عنوان المشروع الكامل</h1>
+            <p id="projSubtitle">وصف مختصر لمجال المشروع والهدف الرئيسي منه</p>
+            <div class="project-tags" id="projTags"></div>
+        </div>
+
+        <div class="main-content">
+            <div class="grid-layout">
+                
+                <!-- Main Content Column -->
+                <div>
+
+                    <!-- Image Gallery Slot Section -->
+                    <div class="content-card">
+                        <h2> معرض الصور ولوحات التحكم (Project Showcase)</h2>
+                        <p style="margin-bottom: 20px; color: var(--text-muted); font-size: 0.92rem;">خانات مخصصة للقطات الشاشة (Screenshots) أو واجهات التقارير :</p>
+
+                        <div class="gallery-grid">
+                            
+                            <!-- Image Slot 1 -->
+                            <div class="image-slot">
+                                <img src="" alt="شاشة المشروع 1" id="slot-img-1">
+                                <div class="slot-placeholder">
+                                    <svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                                    <span>images</span>
+                                    <p>انتظار تحميل الصور</p>
+                                </div>
+                            </div>
+
+                            <!-- Image Slot 2 -->
+                            <div class="image-slot">
+                                <img src="" alt="شاشة المشروع 2" id="slot-img-2">
+                                <div class="slot-placeholder">
+                                    <svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                                    <span>images</span>
+                                    <p>انتظار تحميل الصور</p>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                    
+                    <!-- Overview Section -->
+                    <div class="content-card">
+                        <h2>📌 نظرة عامة عن المشروع</h2>
+                        <p id="projOverview">هنا يكتب شرح متكامل عن فكرة المشروع...</p>
+                    </div>
+
+                    <!-- Steps Section -->
+                    <div class="content-card">
+                        <h2>⚙️ الخطوات والمنهجية المتبعة</h2>
+                        <ul class="steps-list" id="projSteps"></ul>
+                    </div>
+
+                    <!-- Results Section -->
+                    <div class="content-card">
+                        <h2>📊 النتائج والتوصيات المباشرة</h2>
+                        <ul class="results-list" id="projResults"></ul>
+                    </div>
+
+                </div>
+
+                <!-- Sidebar Summary Column -->
+                  <div>
+                    
+                    <!-- Tools Used Card -->
+                    <div class="sidebar-card">
+                        <h3>🛠️ التقنيات والأدوات المستخدمة</h3>
+                        <div class="tools-list" id="projTools"></div>
+                    </div>
+
+                    <!-- Actions Card -->
+                    <div class="sidebar-card">
+                        <h3>🔗 روابط ومرفقات المشروع</h3>
+                        <a href="#" target="_blank" id="projExternalLink" class="btn btn-primary" style="margin-bottom: 12px; width: 100%;">فتح مشروع/رابط تفاعلي Live</a>
+                        <button onclick="history.back()" class="btn btn-secondary">العودة لمعرض المشاريع</button>
+                    </div>
+
+                    <!-- Info Meta Card -->
+                    <div class="sidebar-card" style="background:#f8fafc;">
+                        <h3>ℹ️ معلومات المشروع</h3>
+                        <div style="font-size:0.9rem; color:var(--text-main); display:flex; flex-direction:column; gap:12px;">
+                            <div><strong>الحالة:</strong> مكتمل ومتحقق منه ✅</div>
+                            <div><strong>نوع التحليل:</strong> استكشافي وتفاعلي (EDA & Dashboards)</div>
+                            <div><strong>التحديث:</strong> 2026</div>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>جميع الحقوق محفوظة &copy; 2026 - معرض أعمال تحليل البيانات ل Mohammed Ibrahem Adm </p>
+    </footer>
+
+    <!-- JavaScript to Handle View Switching and Dynamic Project Data -->
+    <script>
+        const allProjectsData = {
+            1: {
+                title: "تصميم ونشر استمارات جمع البيانات الميدانية",
+                subtitle: "إدارة البيانات الميدانية عبر KoboToolbox & XLSForm",
+                tags: ["KoboToolbox", "XLSForm", "جمع البيانات الميدانية"],
+                overview: "يهدف هذا المشروع إلى بناء نظام رقمي ذكي لجمع الاستبيانات الميدانية في المشاريع الإنسانية والدراسات البحثية. تم الاعتماد على XLSForm لإنشاء قواعد التحقق البرمجية وشروط القفز التلقائية لضمان جودة البيانات من المصدر.",
+                steps: [
+                    "إعداد وهيكلة XLSForm بالأنواع المطلوبة (select_one, integer, geopoint, note).",
+                    "تطبيق المنطق الشرطي (skip logic) وقواعد التحقق (constraint) للحد من أدخال البيانات الخاطئة.",
+                    "رفع الاستمارة على سيرفر KoboToolbox واختبارها عبر تطبيق KoboCollect في الميدان.",
+                    "مراقبة وإدارة تدفق البيانات اللحظي واستخراج ملفات XLS لعملية التحليل."
+                ],
+                results: [
+                    "تقليل أخطاء الإدخال الميداني بنسبة تجاوزت 90%.",
+                    "سرعة الوصول للبيانات واستخراج التقارير اليومية مباشرة دون الحاجة للتفريغ اليدوي.",
+                    "تحديد المواقع الجغرافية بدقة فائقة لكل استبيان مكتمل."
+                ],
+                tools: ["KoboToolbox", "XLSForm", "KoboCollect", "GPS Data"],
+                link: "https://drive.google.com/drive/folders/1xlG4dFmEyw5GnOyEvfLQ2RQnP9Uy1yYN",
+                img1: "image/bandicam 2026-10-21 13-32-54-707.jpg",
+                img2: "image/bandicam 2026-10-21 13-34-03-149.jpg"
+            },
+            2: {
+                title: "تنظيف ومراجعة البيانات باستخدام Excel & Pivot Tables",
+                subtitle: "تطهير السجلات وإعداد الجداول المحورية المتقدمة",
+                tags: ["Advanced Excel", "Pivot Tables", "تطهير البيانات"],
+                overview: "المشروع يعالج مشكلة البيانات الضخمة المبعثرة المليئة بالتكرارات والقيم المفقودة. تم تطبيق أدوات المعالجة والتطهير المتقدمة في Excel لاستخراج تقارير إحصائية متكاملة ومفهومة للقيادات.",
+                steps: [
+                    "إزالة التكرارات والسجلات غير المكتملة وتوحيد صيغ التواريخ والأرقام.",
+                    "استخدام الدوال المتقدمة (XLOOKUP, INDEX/MATCH, TEXT functions) لمعالجة النصوص.",
+                    "إنشاء Pivot Tables لعرض الملخصات التنفيذية وحساب النسب والتغيرات.",
+                    "إضافة شرائح التصفية (Slicers) والرسوم البيانية التفاعلية في شاشة Excel واحدة."
+                ],
+                results: [
+                    "تطهير أكثر من 2000 سجل بيانات خام وجعلها جاهزة للاتخاذ القرارات.",
+                    "اختصار وقت إعداد التقارير الشهرية من 3 أيام إلى عدة دقائق بفضل الجداول المحورية.",
+                    "تقديم رؤية جغرافية مفصلة عن توزيع المبيعات والأداء."
+                ],
+                tools: ["Microsoft Excel", "Pivot Tables", "Power Pivot", "Slicers"],
+                link: "https://drive.google.com/drive/folders/1xkCaXd-9uDyyq26NaLrXcTx0IFocmjXb",
+                img1: "image/bandicam 2026-10-21 07-37-31-835.jpg",
+                img2: "image/bandicam 2026-10-21 07-36-41-603.jpg"
+            },
+            3: {
+                title: "تحويل البيانات وبناء لوحات تحكم تفاعلية (Power BI)",
+                subtitle: "نمذجة البيانات واستخراج المؤشرات التفاعلية KPIs",
+                tags: ["Power BI", "Power Query", "DAX", "Dashboards"],
+                overview: "مشروع احترافي يهدف لتجميع البيانات من مصادر متعددة وتحويلها عبر Power Query ثم بناء نموذج بيانات مرن لإنشاء لوحة تحكم تفاعلية وشاملة في Power BI تعكس الأداء المالي والتشغيلي.",
+                steps: [
+                    "استيراد البيانات ودمج الجدول المبعثرة باستخدام Power Query (ETL Process).",
+                    "بناء العلاقات بين الجداول وتصميم نموذج البيانات (Star Schema).",
+                    "كتابة معادلات DAX المتقدمة لحساب المؤشرات الحيوية (Total Revenue, YoY Growth, KPI%).",
+                    "تصميم واجهة لوحة تحكم تفاعلية تدعم التصفية حسب الأقاليم والتاريخ."
+                ],
+                results: [
+                    "توفير لوحة تحكم حية تعكس الأداء بدقة عالية للقيادة التنفيذية.",
+                    "إتاحة إمكانية التصفية التفاعلية بنقرة زر واحدة لكل مؤشر.",
+                    "تحسين سرعة تحليل الاتجاهات المستقبلية واتخاذ القرارات الاستباقية."
+                ],
+                tools: ["Power BI Desktop", "Power Query", "DAX Language", "Data Modeling"],
+                link: "https://drive.google.com/drive/folders/1Xls2NK27tgAoQNdC_AVKXmDyM2uV0m6v",
+                img1: "image/bandicam 2026-11-25 05-57-55-321.jpg",
+                img2: "image/bandicam 2026-11-27 12-21-56-410.jpg"
+            },
+            4: {
+                title: "التعامل مع قواعد البيانات واستخراج التقارير (SQL)",
+                subtitle: "استعلام وتجميع البيانات من قواعد البيانات المتقدمة",
+                tags: ["SQL", "PostgreSQL", "Database Queries"],
+                overview: "يركز هذا المشروع على كتابة استعلامات SQL متقدمة لاستخراج وبناء التقارير من قواعد البيانات العلاقاتية الضخمة (Relational Databases)، وإجراء العمليات التجميعية والربط المعقد.",
+                steps: [
+                    "كتابة استعلامات الاسترجاع المتقدمة باستخدام SELECT, WHERE, GROUP BY.",
+                    "دمج البيانات من عدة جداول باستعلامات الربط المتقدمة (INNER JOIN, LEFT JOIN).",
+                    "استخدام Subqueries و Window Functions لتصنيف البيانات وحساب المتوسطات المتحركة.",
+                    "تصدير نتائج الاستعلام الهيكلية لتغذية أدوات التحليل وPower BI."
+                ],
+                results: [
+                    "استخراج البيانات من قواعد تحتوي على آلاف السجلات بأقل من ثانية واحدة.",
+                    "توحيد بيانات المستخدمين والأقسام وتوفير تقارير دقيقة وموثوقة.",
+                    "بناء استعلامات مخصصة يمكن إعادة استخدامها تلقائياً لجميع التقارير المستقبلية."
+                ],
+                tools: ["PostgreSQL", "pgAdmin", "SQL Queries", "Relational Databases"],
+                link: "https://drive.google.com/drive/folders/1R8OZsaGcLkN8nrmNxaseBve3vmE_mKPo",
+                img1: "",
+                img2: ""
+            }
+        };
+
+        function applyViewState(state, shouldScroll = true) {
+            if (state && state.view === 'details' && state.projectId) {
+                const data = allProjectsData[state.projectId];
+                if (!data) return;
+
+                document.getElementById('projBreadcrumb').innerText = data.title;
+                document.getElementById('projTitle').innerText = data.title;
+                document.getElementById('projSubtitle').innerText = data.subtitle;
+                document.getElementById('projOverview').innerText = data.overview;
+                document.getElementById('projExternalLink').href = data.link;
+
+                // Populate Tags
+                document.getElementById('projTags').innerHTML = data.tags.map(t => `<span class="tag">${t}</span>`).join('');
+
+                // Populate Steps
+                document.getElementById('projSteps').innerHTML = data.steps.map(s => `<li>${s}</li>`).join('');
+
+                // Populate Results
+                document.getElementById('projResults').innerHTML = data.results.map(r => `<li>${r}</li>`).join('');
+
+                // Populate Tools
+                document.getElementById('projTools').innerHTML = data.tools.map(t => `<span class="tool-badge">${t}</span>`).join('');
+
+                // Images
+                const img1 = document.getElementById('slot-img-1');
+                const img2 = document.getElementById('slot-img-2');
+                
+                if (data.img1) {
+                    img1.src = data.img1;
+                    img1.style.display = 'block';
+                } else {
+                    img1.style.display = 'none';
+                }
+
+                if (data.img2) {
+                    img2.src = data.img2;
+                    img2.style.display = 'block';
+                } else {
+                    img2.style.display = 'none';
+                }
+
+                // Switch view
+                document.getElementById('mainView').classList.remove('active');
+                document.getElementById('detailsView').classList.add('active');
+                if (shouldScroll) window.scrollTo({top: 0, behavior: 'smooth'});
+            } else {
+                document.getElementById('detailsView').classList.remove('active');
+                document.getElementById('mainView').classList.add('active');
+                if (shouldScroll) {
+                    if (state && state.sectionId) {
+                        setTimeout(() => {
+                            const el = document.getElementById(state.sectionId);
+                            if (el) el.scrollIntoView({ behavior: 'smooth' });
+                            else window.scrollTo({top: 0, behavior: 'smooth'});
+                        }, 100);
+                    } else {
+                        window.scrollTo({top: 0, behavior: 'smooth'});
+                    }
+                }
+            }
+        }
+
+        function showMainView(sectionId) {
+            const state = { view: 'main', sectionId: sectionId || null };
+            const current = history.state;
+            if (!current || JSON.stringify(current) !== JSON.stringify(state)) {
+                history.pushState(state, '', '');
+            }
+            applyViewState(state, true);
+        }
+
+        function showProjectDetails(id) {
+            const state = { view: 'details', projectId: id };
+            const current = history.state;
+            if (!current || JSON.stringify(current) !== JSON.stringify(state)) {
+                history.pushState(state, '', '');
+            }
+            applyViewState(state, true);
+        }
+
+        window.addEventListener('popstate', (event) => {
+            applyViewState(event.state || { view: 'main', sectionId: null }, true);
+        });
+
+        history.replaceState({ view: 'main', sectionId: null }, '', '');
+        applyViewState({ view: 'main', sectionId: null }, false);
+    </script>
+
+</body>
+</html>
